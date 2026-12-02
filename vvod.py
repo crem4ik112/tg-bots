@@ -5,9 +5,14 @@ from aiogram.types import Message
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
+from dotenv import load_dotenv
+import os
 
-tg_bot_token = "9096492239:AAE7BsEIJs_k21IzY4zHJMiH-2ZiKHFQCK4"
+load_dotenv()
+
+tg_bot_token = os.getenv("TG_TOKEN")
 # Небольшое изменение dp
+
 dp = Dispatcher(storage=MemoryStorage())
 
 # Определяем, какие состояния будут у пользователей

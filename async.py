@@ -2,8 +2,12 @@ import asyncio
 import random
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message
+from dotenv import load_dotenv
+import os
 
-tg_bot_token = "9096492239:AAE7BsEIJs_k21IzY4zHJMiH-2ZiKHFQCK4"
+load_dotenv()
+
+tg_bot_token = os.getenv("TG_TOKEN")
 
 dp = Dispatcher()
 

@@ -42,16 +42,18 @@ async def sum_command(message: Message, state: FSMContext):
 
 @dp.message(States.waiting_number1)
 async def process_number1(message: Message, state: FSMContext):
+    await state.update_data(firstnumber = message.text)
     await message.answer("Введите второе число")
     await state.set_state(States.waiting_number2)
 
 @dp.message(States.waiting_number2)
 async def process_number2(message: Message, state: FSMContext):
-    await message.answer("СУММА")
+    get_sum = await state.get_data(message)
+    await message.answer(str(int(get_sum['firstnumber']) + int(message.text)))
     await state.clear() 
 
 
-    
+
 async def main():
     bot = Bot(token=tg_bot_token)
     await dp.start_polling(bot)

@@ -53,7 +53,7 @@ async def process_number1(message: Message, state: FSMContext):
 
 @dp.message(States.waiting_number2)
 async def process_number2(message: Message, state: FSMContext):
-    get_sum = await state.get_data(message)
+    get_sum = await state.get_data()
     await message.answer(str(int(get_sum['firstnumber']) + int(message.text)))
     await state.clear() 
 

@@ -74,7 +74,7 @@ async def process_name1(message:  Message, state: FSMContext):
     await message.answer("Введите второе имя: ")
     await state.set_state(States.waiting_name2)
 
-@dp.messgae(States.waiting_name2)
+@dp.message(States.waiting_name2)
 async def process_name2(message: Message, state: FSMContext):
     await state.update_data(secondname = message.text)
     await message.answer("Введите третье имя: ")

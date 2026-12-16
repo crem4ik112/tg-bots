@@ -30,3 +30,13 @@ async def button_one(message: Message):
 async def button_one(message: Message):
     await message.delete()
     await message.answer(reply_markup = main_menu_keyboard)
+
+
+async def main():
+    bot = Bot(token=tg_bot_token)
+    await dp.start_polling(bot)
+
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -9,4 +9,5 @@ resize_keyboard=True)
 second_menu_keybord = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text ="Плюс"),KeyboardButton(text='Минус'),
      KeyboardButton(text ="Умножить")]
-])
+],
+resize_keyboard=True)

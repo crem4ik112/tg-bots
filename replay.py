@@ -12,10 +12,12 @@ from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 from menu import main_menu_keyboard
 from menu import second_menu_keybord 
 
+load_dotenv()
+
 dp = Dispatcher()
 tg_bot_token = os.getenv("TG_TOKEN")
 
-load_dotenv()
+
 
 @dp.message(F.text=='/start')
 async def start_command(message: Message, state: FSMContext):

@@ -7,6 +7,9 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from dotenv import load_dotenv
 import os
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
+
+from menu import main_menu_keyboard
 
 load_dotenv()
 
@@ -21,7 +24,7 @@ class States(StatesGroup):
 
 @dp.message(F.text == "/info")
 async def info_command(message: Message, state: FSMContext):
-    await message.answer("Введите имя")
+    await message.answer("Введите имя", reply_markup= main_menu_keyboard)
     await state.set_state(States.waiting_name)
 
 @dp.message(States.waiting_name)

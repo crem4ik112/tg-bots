@@ -21,19 +21,19 @@ tg_bot_token = os.getenv("TG_TOKEN")
 
 @dp.message(F.text=='/start')
 async def start_command(message: Message, state: FSMContext):
-    await message.answer(reply_markup= main_menu_keyboard)
+    await message.answer("А",reply_markup= main_menu_keyboard)
 
 
 @dp.message(F.text== "Математика")
 async def button_one(message: Message):
     await message.delete()
-    await message.answer(reply_markup = second_menu_keybord)
+    await message.answer("Б",reply_markup = second_menu_keybord)
 
 
 @dp.message(F.text == 'Главное меню')
 async def button_one(message: Message):
     await message.delete()
-    await message.answer(reply_markup = main_menu_keyboard)
+    await message.answer("В",reply_markup = main_menu_keyboard)
 
 
 async def main():

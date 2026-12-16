@@ -15,6 +15,8 @@ from menu import second_menu_keybord
 dp = Dispatcher()
 tg_bot_token = os.getenv("TG_TOKEN")
 
+load_dotenv()
+
 @dp.message(F.text=='/start')
 async def start_command(message: Message, state: FSMContext):
     await message.answer(reply_markup= main_menu_keyboard)
